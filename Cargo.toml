@@ -1,12 +1,12 @@
 [package]
 name = "seer-sync"
 description = "View-key-only Zcash chain sync"
-version = "0.9.0"
+version = "0.10.0"
 authors = ["Julian Abraham <julesverne505@gmail.com>"]
 edition = "2021"
-# NU7 stack (orchard 0.16 / zcash_keys 0.17 / zcash_primitives 0.31,
-# BranchId::Nu7 = 0x7719_0ad9, testnet-activated).
-rust-version = "1.88"
+# NU8 stack (orchard 0.17 / zcash_keys 0.18 / zcash_primitives 0.32,
+# BranchId::Nu8 = 0x42e1_3092).
+rust-version = "1.91"
 license = "MIT"
 repository = "https://github.com/zcashme/seer-sync"
 readme = "README.md"
@@ -24,12 +24,12 @@ exclude = [
 # Per-pool note-encryption primitives.
 zcash_note_encryption = "0.5.1"
 # Upstream orchard, the same crate zcash_keys and zcash_primitives use.
-orchard = { version = "0.16", default-features = false, features = ["std"] }
-sapling = { package = "sapling-crypto", version = "0.9", default-features = false, features = ["std"] }
-# NU7 stack, carrying `BranchId::Nu7` (0x7719_0ad9, testnet-activated).
-zcash_protocol = { version = "0.11", default-features = false, features = ["std"] }
-zcash_keys = { version = "0.17", default-features = false, features = ["orchard", "sapling", "transparent-inputs"] }
-zcash_transparent = { version = "0.11", default-features = false, features = ["std"] }
+orchard = { version = "0.17", default-features = false, features = ["std"] }
+sapling = { package = "sapling-crypto", version = "0.10", default-features = false, features = ["std"] }
+# NU8 stack, carrying `BranchId::Nu8` (0x42e1_3092).
+zcash_protocol = { version = "0.12", default-features = false, features = ["std"] }
+zcash_keys = { version = "0.18", default-features = false, features = ["orchard", "sapling", "transparent-inputs"] }
+zcash_transparent = { version = "0.13", default-features = false, features = ["std"] }
 zip32 = "0.3"
 # Decoder for the generated proto *message* types (the gRPC client is generated
 # alongside them; see build.rs).
@@ -38,7 +38,7 @@ prost = "0.14"
 # ── Network / async cluster (the live layer) ─────────────────────────────────
 # Full-transaction parsing for memo enrichment (a note's memo lives in the full
 # ciphertext that compact blocks truncate).
-zcash_primitives = { version = "0.31", default-features = false }
+zcash_primitives = { version = "0.32", default-features = false }
 # gRPC + async (driver layer).
 futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
 tonic = { version = "0.14", default-features = false, features = ["transport", "tls-ring", "tls-webpki-roots", "codegen"] }
@@ -49,7 +49,7 @@ thiserror = "2"
 
 # ── Persistence (always compiled) ────────────────────────────────────────────
 rusqlite = { version = "0.32", features = ["bundled"] }
-zcash_script = "0.6"
+zcash_script = "0.7"
 
 [build-dependencies]
 tonic-prost-build = { version = "0.14", default-features = false }
@@ -57,7 +57,7 @@ tonic-prost-build = { version = "0.14", default-features = false }
 [dev-dependencies]
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
 tonic = { version = "0.14", default-features = false, features = ["transport", "router", "codegen"] }
-zcash_keys = { version = "0.17", default-features = false, features = ["orchard", "sapling", "transparent-inputs"] }
+zcash_keys = { version = "0.18", default-features = false, features = ["orchard", "sapling", "transparent-inputs"] }
 zip32 = "0.3"
 zcash_note_encryption = "0.5.1"
 

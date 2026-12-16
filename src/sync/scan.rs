@@ -48,7 +48,7 @@ pub struct OrchardSpend {
 
 pub struct TransparentOutput {
     pub outpoint: OutPoint,
-    pub txout: TxOut,
+    pub txout: TxOut<Zatoshis>,
     pub height: BlockHeight,
 }
 
